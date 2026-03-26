@@ -1,0 +1,25 @@
+name: CI Workflow
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+env:
+  ENV_TYPE: PRODUCTION
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Afficher ENV_TYPE
+        run: echo "ENV_TYPE est ${{ env.ENV_TYPE }}"
+
+      - name: Vérifier si branche hotfix
+        run: |
+          if [[ "${{ github.head_ref }}" == hotfix/* ]]; then
+            echo "URGENCE DETECTÉE"
+          else
+            echo "Branche normale : ${{ github.head_ref }}"
+          fi
